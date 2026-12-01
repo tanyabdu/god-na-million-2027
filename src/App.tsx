@@ -84,7 +84,7 @@ function App() {
         </header>
 
         <div className="heroCopy">
-          <p className="kicker">Частная практическая программа · 7 дней</p>
+          <p className="kicker">15–21 декабря · 7 дней перехода</p>
           <p className="productLabel">Год на миллион</p>
           <h1>2027</h1>
           <h2>Год, который<br />собирают осознанно</h2>
@@ -97,14 +97,14 @@ function App() {
           <figcaption>Татьяна Абдулаева<br /><span>автор и ведущая</span></figcaption>
         </figure>
 
-        <div className="heroIndex"><span>7 дней</span><span>3 эфира в записи</span><span>4 практики</span><span>≈ 4,5 часа</span></div>
+        <div className="heroIndex"><span>Старт 15 декабря</span><span>Финал 21 декабря</span><span>3 эфира в записи</span><span>4 практики</span></div>
       </section>
 
       <main>
         <section className="editorialStatement">
-          <p>Не предсказать будущее</p>
-          <h2>Войти в новый год не с обещаниями себе,<br /><em>а с собственной системой решений</em></h2>
-          <span>Прогноз становится ориентиром. Карта — рабочим инструментом. Решение и действие остаются вашими.</span>
+          <p>15–21 декабря · неделя перехода</p>
+          <h2>Начать до Нового года.<br /><em>Завершить в день зимнего солнцестояния</em></h2>
+          <span>21 декабря становится смысловой точкой перехода: старый цикл завершён, а карта нового уже собрана и подтверждена действием.</span>
         </section>
 
         <section className="resultSection" id="result">

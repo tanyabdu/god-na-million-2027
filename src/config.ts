@@ -7,6 +7,8 @@ export const siteConfig = {
   marathonName: 'Год на миллион — 2027',
   marathonOfferEnds: '6 декабря, 23:59 мск',
   salesClose: '13 декабря, 23:59 мск',
+  programStarts: '15 декабря 2026',
+  programEnds: '21 декабря 2026',
   specialPricePlaces: 20,
   // Заполнить после решения Тани. До этого лендинг остаётся макетом без боевой оплаты.
   tariffs: {
