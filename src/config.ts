@@ -10,17 +10,17 @@ export const siteConfig = {
   programStarts: '15 декабря 2026',
   programEnds: '21 декабря 2026',
   specialPricePlaces: 20,
-  // Заполнить после решения Тани. До этого лендинг остаётся макетом без боевой оплаты.
+  // Платёжные ссылки предоставлены Таней 05.12.2026. Выдача писем проверяется отдельно.
   tariffs: {
     self: {
       marathonPrice: 4990,
       regularPrice: 5990,
-      paymentUrl: '',
+      paymentUrl: 'https://payform.ru/lrdboUg/',
     },
     support: {
       marathonPrice: 6990,
       regularPrice: 7990,
-      paymentUrl: '',
+      paymentUrl: 'https://payform.ru/oedboVE/',
       places: null as number | null,
     },
   },
