@@ -40,7 +40,7 @@ function Tariff({ type }: { type: TariffKey }) {
   const [privacy, setPrivacy] = useState(false)
   const tariff = siteConfig.tariffs[type]
   const supported = type === 'support'
-  const ready = Boolean(tariff.paymentUrl && offer && privacy)
+  const ready = Boolean(siteConfig.salesOpen && tariff.paymentUrl && offer && privacy)
   const lines = supported
     ? ['Закрытый канал', 'Три эфира в записи', 'ИИ-агент программы', 'Личный прогноз и планировщик', 'Шаблон карты года', 'Чат с Татьяной']
     : ['Закрытый канал', 'Три эфира в записи', 'ИИ-агент программы', 'Личный прогноз и планировщик', 'Шаблон карты года', 'Без личного чата']
@@ -54,19 +54,19 @@ function Tariff({ type }: { type: TariffKey }) {
       <h3>{supported ? 'С Таней рядом' : 'В своём ритме'}</h3>
       <p className="tariffIntro">{supported ? 'Тот же маршрут плюс закрытый чат, где можно задать вопрос и получить поддержку.' : 'Весь метод и инструменты для самостоятельной работы без личной проверки.'}</p>
       <div className="tariffPrice">
-        <span>Первые {siteConfig.specialPricePlaces} мест</span>
+        <span>Стоимость участия</span>
         <strong>{formatPrice(tariff.marathonPrice)}</strong>
-        <small>После двадцатого места — {formatPrice(tariff.regularPrice)}</small>
+
       </div>
       <ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul>
-      <div className="consents">
+      {siteConfig.salesOpen && <div className="consents">
         <label><input type="checkbox" checked={offer} onChange={(event) => setOffer(event.target.checked)} /><span>Принимаю <a href={siteConfig.offerUrl} target="_blank" rel="noreferrer">публичную оферту</a></span></label>
         <label><input type="checkbox" checked={privacy} onChange={(event) => setPrivacy(event.target.checked)} /><span>Соглашаюсь с <a href={siteConfig.consentUrl} target="_blank" rel="noreferrer">обработкой данных</a> и ознакомилась с <a href={siteConfig.privacyUrl} target="_blank" rel="noreferrer">политикой</a></span></label>
-      </div>
-      <a className={`buyButton ${ready ? '' : 'isDisabled'}`} href={tariff.paymentUrl || undefined} aria-disabled={!ready} onClick={(event) => { if (!ready) event.preventDefault() }} target="_blank" rel="noreferrer">
-        <span>{tariff.paymentUrl ? 'Выбрать участие' : 'Оплата скоро откроется'}</span><b>↗</b>
+      </div>}
+      <a className={`buyButton ${ready ? '' : 'isDisabled'}`} href={ready ? tariff.paymentUrl : undefined} aria-disabled={!ready} onClick={(event) => { if (!ready) event.preventDefault() }} target="_blank" rel="noreferrer">
+        <span>{siteConfig.salesOpen ? 'Выбрать участие' : 'Продажи закрыты'}</span><b>{siteConfig.salesOpen ? '↗' : '—'}</b>
       </a>
-      <a className="reserveLink" href={siteConfig.supportUrl} target="_blank" rel="noreferrer">Если оплата не открывается — написать Тане</a>
+      {siteConfig.salesOpen && <a className="reserveLink" href={siteConfig.supportUrl} target="_blank" rel="noreferrer">Если оплата не открывается — написать Тане</a>}
     </article>
   )
 }
@@ -151,11 +151,11 @@ function App() {
           <div className="tariffHeading">
             <div className="sectionLabel light"><span>04</span><p>Участие</p></div>
             <h2>Два способа<br />пройти маршрут</h2>
-            <p>Первые {siteConfig.specialPricePlaces} мест доступны по специальной цене 4 990 ₽ и 6 990 ₽. После двадцатого места — 5 990 ₽ и 7 990 ₽. Продажи закрываются 13 декабря.</p>
+            <p>{siteConfig.salesOpen ? `Самостоятельный тариф — 5 990 ₽. С поддержкой — 7 990 ₽. Продажи закрываются ${siteConfig.salesClose}.` : 'Продажи закрыты. Программа уже началась.'}</p>
           </div>
           <div className="tariffColumns"><Tariff type="self" /><Tariff type="support" /></div>
           <p className="aiNote"><b>ИИ-агент входит в оба тарифа.</b> Для работы с ним нужна действующая платная подписка ChatGPT. Подписка приобретается отдельно и не входит в стоимость программы.</p>
-          <p className="limitNote">По специальной цене доступно всего {siteConfig.specialPricePlaces} мест на оба тарифа. В тарифе с поддержкой — отдельный лимит.</p>
+          <p className="limitNote">{siteConfig.salesOpen ? 'Старт программы — 15 декабря. Выберите удобный формат участия.' : 'Регистрация и оплата больше недоступны.'}</p>
         </section>
 
         <section className="faqSection">

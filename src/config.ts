@@ -6,21 +6,22 @@ export const siteConfig = {
   productName: 'Год на миллион — 2027',
   marathonName: 'Год на миллион — 2027',
   marathonOfferEnds: '6 декабря, 23:59 мск',
-  salesClose: '13 декабря, 23:59 мск',
+  salesClose: '15 декабря',
+  salesOpen: false,
   programStarts: '15 декабря 2026',
   programEnds: '21 декабря 2026',
   specialPricePlaces: 20,
-  // Платёжные ссылки предоставлены Таней 05.12.2026. Выдача писем проверяется отдельно.
+  // Платёжные ссылки предоставлены Таней 09.12.2026. Выдача писем проверяется отдельно.
   tariffs: {
     self: {
-      marathonPrice: 4990,
+      marathonPrice: 5990,
       regularPrice: 5990,
-      paymentUrl: 'https://payform.ru/lrdboUg/',
+      paymentUrl: 'https://payform.ru/lqdd0hx/',
     },
     support: {
-      marathonPrice: 6990,
+      marathonPrice: 7990,
       regularPrice: 7990,
-      paymentUrl: 'https://payform.ru/oedboVE/',
+      paymentUrl: 'https://payform.ru/mddd0hR/',
       places: null as number | null,
     },
   },
